@@ -1,5 +1,8 @@
 //10. Mini ATM Simulation
-#include <stdio.h>
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
 int main()
 {
@@ -9,65 +12,68 @@ int main()
 
     do
     {
-        printf("\n----- ATM MENU -----\n");
-        printf("1. Balance Inquiry\n");
-        printf("2. Cash Withdrawal\n");
-        printf("3. Cash Deposit\n");
-        printf("4. Exit\n");
+        cout << "\n----- ATM MENU -----\n";
+        cout << "1. Balance Inquiry\n";
+        cout << "2. Cash Withdrawal\n";
+        cout << "3. Cash Deposit\n";
+        cout << "4. Exit\n";
 
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+        cout << "Enter your choice: ";
+        cin >> choice;
 
         switch (choice)
         {
             case 1:
-                printf("Current Balance = Rs. %.2f\n", balance);
+                cout << fixed << setprecision(2);
+                cout << "Current Balance = Rs. " << balance << endl;
                 break;
 
             case 2:
-                printf("Enter withdrawal amount: ");
-                scanf("%f", &amount);
+                cout << "Enter withdrawal amount: ";
+                cin >> amount;
 
                 if (amount <= 0)
                 {
-                    printf("Invalid amount\n");
+                    cout << "Invalid amount\n";
                 }
                 else if (amount > balance)
                 {
-                    printf("Insufficient balance\n");
+                    cout << "Insufficient balance\n";
                 }
                 else
                 {
                     balance = balance - amount;
-                    printf("Withdrawal successful\n");
-                    printf("Remaining Balance = Rs. %.2f\n", balance);
+                    cout << "Withdrawal successful\n";
+                    cout << "Remaining Balance = Rs. " 
+                         << balance << endl;
                 }
 
                 break;
 
             case 3:
-                printf("Enter deposit amount: ");
-                scanf("%f", &amount);
+                cout << "Enter deposit amount: ";
+                cin >> amount;
 
                 if (amount <= 0)
                 {
-                    printf("Invalid amount\n");
+                    cout << "Invalid amount\n";
                 }
                 else
                 {
                     balance = balance + amount;
-                    printf("Deposit successful\n");
-                    printf("New Balance = Rs. %.2f\n", balance);
+                    cout << "Deposit successful\n";
+                    cout << "New Balance = Rs. " 
+                         << balance << endl;
                 }
 
                 break;
 
             case 4:
-                printf("Thank you!\n");
+                cout << "Thank you!\n";
                 break;
 
             default:
-                printf("Invalid choice\n");
+                cout << "Invalid choice\n";
         }
 
     } while (choice != 4);
