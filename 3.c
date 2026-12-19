@@ -1,12 +1,15 @@
 //3. Electricity Bill Calculator
-#include <stdio.h>
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
 int main()
 {
     float units, bill = 0, surcharge = 0, total;
 
-    printf("Enter units consumed: ");
-    scanf("%f", &units);
+    cout << "Enter units consumed: ";
+    cin >> units;
 
     if (units <= 100)
     {
@@ -28,9 +31,11 @@ int main()
 
     total = bill + surcharge;
 
-    printf("Bill = Rs. %.2f\n", bill);
-    printf("Surcharge = Rs. %.2f\n", surcharge);
-    printf("Total Bill = Rs. %.2f\n", total);
+    cout << fixed << setprecision(2);
+
+    cout << "Bill = Rs. " << bill << endl;
+    cout << "Surcharge = Rs. " << surcharge << endl;
+    cout << "Total Bill = Rs. " << total << endl;
 
     return 0;
 }
