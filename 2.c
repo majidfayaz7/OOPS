@@ -1,57 +1,61 @@
 //2)Largest and Smallest of Four Numbers
-#include <stdio.h>
+
+#include <iostream>
+using namespace std;
+
 void check_large(int a, int b, int c, int d);
 void check_small(int a, int b, int c, int d);
+
 int main()
 {
     int a, b, c, d;
-    printf("enter 4 numbers (press return key after each entry)\n");
 
-    scanf("%d", &a);
-    scanf("%d", &b);
-    scanf("%d", &c);
-    scanf("%d", &d);
+    cout << "Enter 4 numbers (press enter after each entry):\n";
+
+    cin >> a >> b >> c >> d;
 
     check_large(a, b, c, d);
     check_small(a, b, c, d);
 
     return 0;
 }
+
 void check_large(int a, int b, int c, int d)
 {
-    if (a > b && a > c && a > d)
+    if (a >= b && a >= c && a >= d)
     {
-        printf("%d is the largest entry\n", a);
+        cout << a << " is the largest entry\n";
     }
-    else if (b > a && b > c && b > d)
+    else if (b >= a && b >= c && b >= d)
     {
-        printf("%d is the largest entry\n", b);
+        cout << b << " is the largest entry\n";
     }
-    else if (c > a && c > b && c > d)
+    else if (c >= a && c >= b && c >= d)
     {
-        printf("%d is the largest entry\n", c);
+        cout << c << " is the largest entry\n";
     }
     else
     {
-        printf("%d is the largest entry\n", d);
+        cout << d << " is the largest entry\n";
     }
 }
+
 void check_small(int a, int b, int c, int d)
 {
-    if (a < b && a < c && a < d)
+    if (a <= b && a <= c && a <= d)
     {
-        printf("%d is the smallest entry\n", a);
+        cout << a << " is the smallest entry\n";
     }
-    else if (b < a && b < c && b < d)
+    else if (b <= a && b <= c && b <= d)
     {
-        printf("%d is the smallest entry\n", b);
+        cout << b << " is the smallest entry\n";
     }
-    else if (c < a && c < b && c < d)
+    else if (c <= a && c <= b && c <= d)
     {
-        printf("%d is the smallest entry\n", c);
+        cout << c << " is the smallest entry\n";
     }
     else
     {
-        printf("%d is the smallest entry\n", d);
+        cout << d << " is the smallest entry\n";
     }
 }
