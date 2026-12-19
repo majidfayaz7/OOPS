@@ -1,5 +1,7 @@
 // 9. Menu-Driven Mathematical Operations
-#include <stdio.h>
+
+#include <iostream>
+using namespace std;
 
 int main()
 {
@@ -11,21 +13,21 @@ int main()
 
     do
     {
-        printf("\n----- MENU -----\n");
-        printf("1. Factorial\n");
-        printf("2. Prime Number Check\n");
-        printf("3. Armstrong Number Check\n");
-        printf("4. Palindrome Number Check\n");
-        printf("5. Exit\n");
+        cout << "\n----- MENU -----\n";
+        cout << "1. Factorial\n";
+        cout << "2. Prime Number Check\n";
+        cout << "3. Armstrong Number Check\n";
+        cout << "4. Palindrome Number Check\n";
+        cout << "5. Exit\n";
 
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+        cout << "Enter your choice: ";
+        cin >> choice;
 
         switch (choice)
         {
             case 1:
-                printf("Enter a number: ");
-                scanf("%d", &n);
+                cout << "Enter a number: ";
+                cin >> n;
 
                 factorial = 1;
 
@@ -34,12 +36,12 @@ int main()
                     factorial = factorial * i;
                 }
 
-                printf("Factorial = %d\n", factorial);
+                cout << "Factorial = " << factorial << endl;
                 break;
 
             case 2:
-                printf("Enter a number: ");
-                scanf("%d", &n);
+                cout << "Enter a number: ";
+                cin >> n;
 
                 prime = 1;
 
@@ -56,15 +58,15 @@ int main()
                 }
 
                 if (prime)
-                    printf("%d is Prime\n", n);
+                    cout << n << " is Prime\n";
                 else
-                    printf("%d is Not Prime\n", n);
+                    cout << n << " is Not Prime\n";
 
                 break;
 
             case 3:
-                printf("Enter a number: ");
-                scanf("%d", &n);
+                cout << "Enter a number: ";
+                cin >> n;
 
                 original = n;
                 sum = 0;
@@ -77,15 +79,15 @@ int main()
                 }
 
                 if (sum == original)
-                    printf("%d is an Armstrong number\n", original);
+                    cout << original << " is an Armstrong number\n";
                 else
-                    printf("%d is not an Armstrong number\n", original);
+                    cout << original << " is not an Armstrong number\n";
 
                 break;
 
             case 4:
-                printf("Enter a number: ");
-                scanf("%d", &n);
+                cout << "Enter a number: ";
+                cin >> n;
 
                 original = n;
                 reversed = 0;
@@ -98,18 +100,18 @@ int main()
                 }
 
                 if (reversed == original)
-                    printf("%d is a Palindrome\n", original);
+                    cout << original << " is a Palindrome\n";
                 else
-                    printf("%d is not a Palindrome\n", original);
+                    cout << original << " is not a Palindrome\n";
 
                 break;
 
             case 5:
-                printf("Exiting...\n");
+                cout << "Exiting...\n";
                 break;
 
             default:
-                printf("Invalid choice\n");
+                cout << "Invalid choice\n";
         }
 
     } while (choice != 5);
