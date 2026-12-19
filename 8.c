@@ -1,12 +1,15 @@
 // 8. Income Tax Calculator
-#include <stdio.h>
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
 int main()
 {
     float income, tax = 0;
 
-    printf("Enter annual income: ");
-    scanf("%f", &income);
+    cout << "Enter annual income: ";
+    cin >> income;
 
     if (income <= 250000)
     {
@@ -27,8 +30,10 @@ int main()
               ((income - 1000000) * 0.30);
     }
 
-    printf("Taxable Income = Rs. %.2f\n", income);
-    printf("Tax Amount = Rs. %.2f\n", tax);
+    cout << fixed << setprecision(2);
+
+    cout << "Taxable Income = Rs. " << income << endl;
+    cout << "Tax Amount = Rs. " << tax << endl;
 
     return 0;
 }
